@@ -1,0 +1,12 @@
+pandas
+numpy
+scikit-learn
+fastapi
+uvicorn
+streamlit
+joblib
+python-dotenv
+nba_api
+httpx
+boto3
+requests

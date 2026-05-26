@@ -1,0 +1,1494 @@
+:root {
+  color-scheme: dark;
+  --bg: #08090b;
+  --panel: #111315;
+  --panel-light: #181b1f;
+  --border: #2c3036;
+  --text: #f7f8f3;
+  --muted: #a7aea8;
+  --muted-strong: #d5dbd2;
+  --green: #c8ff5f;
+  --cyan: #4fd6ff;
+  --gold: #ffd166;
+  --coral: #ff8a5b;
+  --red: #ff5d6c;
+  --violet: #b69cff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  position: relative;
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.014) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.012) 1px, transparent 1px),
+    var(--bg);
+  background-size: 72px 72px;
+  color: var(--text);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 28% 34%, rgba(79, 214, 255, 0.12), transparent 34%),
+    radial-gradient(circle at 70% 48%, rgba(200, 255, 95, 0.1), transparent 30%),
+    linear-gradient(115deg, transparent 0%, rgba(79, 214, 255, 0.035) 45%, transparent 52%);
+  opacity: 0.9;
+  animation: backgroundDrift 10s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+.appShell {
+  position: relative;
+  z-index: 1;
+  width: min(1200px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 74px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(8, 9, 11, 0.92);
+  backdrop-filter: blur(16px);
+}
+
+.brand,
+.navLink,
+.primaryButton,
+.secondaryButton {
+  cursor: pointer;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 1.06rem;
+  font-weight: 900;
+  text-decoration: none;
+  transition: transform 180ms ease, color 180ms ease;
+}
+
+.brandMark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--green);
+  color: #121608;
+  box-shadow: 0 0 0 rgba(200, 255, 95, 0);
+  animation: logoPop 900ms cubic-bezier(0.2, 0.9, 0.2, 1) both;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.brand:hover {
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.brand:hover .brandMark {
+  transform: rotate(-4deg) scale(1.08);
+  box-shadow: 0 10px 26px rgba(200, 255, 95, 0.24);
+}
+
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 9px 12px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease,
+    color 180ms ease;
+}
+
+.navLink:hover,
+.navLink.active {
+  border-color: var(--border);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+}
+
+.navLink:hover {
+  transform: translateY(-2px);
+}
+
+.premiumNav::after {
+  content: "Premium";
+  margin-left: 8px;
+  border-radius: 7px;
+  padding: 3px 6px;
+  background: rgba(182, 156, 255, 0.16);
+  color: var(--violet);
+  font-size: 0.68rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.primaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  border: 0;
+  border-radius: 8px;
+  padding: 0 22px;
+  background: linear-gradient(135deg, #d7ff7d 0%, var(--green) 55%, #8cffd1 120%);
+  color: #121608;
+  font-weight: 900;
+  text-decoration: none;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.primaryButton:hover {
+  background: linear-gradient(135deg, #e4ffa2 0%, #cbff62 52%, #a6ffe2 120%);
+  transform: translateY(-3px) scale(1.025);
+  box-shadow: 0 18px 42px rgba(200, 255, 95, 0.24);
+}
+
+.secondaryButton {
+  min-height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font-weight: 850;
+  transition: transform 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.secondaryButton:hover {
+  border-color: rgba(79, 214, 255, 0.68);
+  color: var(--cyan);
+  transform: translateY(-2px);
+}
+
+.navCta {
+  min-height: 38px;
+}
+
+.navAuth {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.accountMenu {
+  position: relative;
+}
+
+.accountTrigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 38px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 12px 4px 5px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font-weight: 850;
+  list-style: none;
+  cursor: pointer;
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+
+.accountTrigger::-webkit-details-marker {
+  display: none;
+}
+
+.accountTrigger:hover,
+.accountMenu[open] .accountTrigger {
+  border-color: rgba(79, 214, 255, 0.68);
+  background: rgba(79, 214, 255, 0.08);
+  transform: translateY(-2px);
+}
+
+.accountAvatar {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--green) 0%, #8cffd1 100%);
+  color: #121608;
+  font-size: 0.84rem;
+  font-weight: 950;
+}
+
+.accountLabel {
+  font-size: 0.88rem;
+}
+
+.accountDropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 20;
+  display: grid;
+  gap: 10px;
+  min-width: min(260px, calc(100vw - 32px));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 12px;
+  background: rgba(17, 19, 21, 0.98);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.32);
+}
+
+.accountEmail {
+  max-width: 232px;
+  overflow: hidden;
+  color: var(--muted-strong);
+  font-size: 0.86rem;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.accountSignOut {
+  width: 100%;
+}
+
+.navAuthButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 14px;
+  text-decoration: none;
+}
+
+.hero {
+  min-height: calc(100vh - 74px);
+  display: flex;
+  align-items: center;
+  padding: clamp(42px, 8vh, 78px) 0;
+}
+
+.heroInner {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(420px, 0.92fr);
+  gap: clamp(42px, 7vw, 84px);
+  align-items: center;
+}
+
+.heroText {
+  max-width: 650px;
+}
+
+.heroText .eyebrow {
+  animation: fadeUp 650ms ease both;
+}
+
+.eyebrow {
+  display: inline-flex;
+  margin-bottom: 12px;
+  color: var(--cyan);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.hero h1,
+.dashboardHeader h1,
+.premiumPanel h1 {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(3.25rem, 5.7vw, 5.75rem);
+  line-height: 0.97;
+}
+
+.heroLogoText {
+  display: inline-block;
+  text-shadow: 0 0 30px rgba(79, 214, 255, 0.2);
+  animation: heroLogoReveal 950ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.tagline,
+.heroCopy,
+.heroActions,
+.heroButton {
+  animation: fadeUp 720ms ease both;
+}
+
+.tagline {
+  animation-delay: 120ms;
+}
+
+.heroCopy {
+  animation-delay: 210ms;
+}
+
+.heroActions,
+.heroButton {
+  animation-delay: 300ms;
+}
+
+.tagline {
+  margin: 18px 0 0;
+  color: #ffffff;
+  font-size: 1.48rem;
+  line-height: 1.35;
+}
+
+.heroCopy,
+.dashboardHeader p,
+.mutedCopy,
+.valueGrid p,
+.paywallBox p,
+.cardSummary {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.heroCopy {
+  max-width: 590px;
+  margin: 24px 0 0;
+  font-size: 1.13rem;
+}
+
+.heroActions {
+  display: flex;
+  align-items: center;
+  column-gap: 34px;
+  row-gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.heroButton {
+  min-height: 54px;
+  padding: 0 28px;
+  font-size: 1.03rem;
+}
+
+.trustLine {
+  display: inline-flex;
+  align-items: center;
+  color: var(--muted-strong);
+  font-size: 0.92rem;
+}
+
+.trustLine::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 9px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 18px rgba(200, 255, 95, 0.68);
+}
+
+.productPreview,
+.gameCard,
+.pastCard,
+.metricCard,
+.workflowCard,
+.valueGrid > div,
+.premiumPanel,
+.authPanel,
+.paywallBox,
+.apiStatus,
+.notice,
+.emptyState {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.productPreview {
+  width: 100%;
+  min-height: 292px;
+  padding: 28px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.018)),
+    rgba(17, 19, 21, 0.94);
+  box-shadow:
+    0 28px 90px rgba(0, 0, 0, 0.4),
+    0 0 60px rgba(79, 214, 255, 0.08),
+    0 0 80px rgba(200, 255, 95, 0.07);
+  animation: floatIn 900ms ease 180ms both;
+  transition: transform 190ms ease, box-shadow 190ms ease, border-color 190ms ease;
+}
+
+.productPreview:hover,
+.gameCard:hover,
+.pastCard:hover,
+.metricCard:hover,
+.workflowCard:hover,
+.valueGrid > div:hover,
+.paywallBox:hover,
+.apiStatus:hover {
+  transform: translateY(-6px) scale(1.015);
+  border-color: rgba(79, 214, 255, 0.48);
+  box-shadow: 0 20px 54px rgba(0, 0, 0, 0.28);
+}
+
+.previewTop,
+.previewMatch,
+.gameMeta,
+.probabilityHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.previewTop {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.previewTop strong {
+  color: var(--green);
+}
+
+.previewMatch {
+  margin-top: 34px;
+}
+
+.previewMatch span {
+  font-size: clamp(2.25rem, 3.2vw, 3.05rem);
+  font-weight: 950;
+}
+
+.previewMatch strong {
+  color: var(--green);
+  font-size: clamp(2.15rem, 3vw, 2.85rem);
+}
+
+.previewTrack,
+.probabilityTrack {
+  height: 11px;
+  border-radius: 8px;
+  background: #2d3330;
+  overflow: hidden;
+}
+
+.previewTrack {
+  margin-top: 22px;
+}
+
+.previewTrack span,
+.probabilityTrack span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.previewTrack span {
+  width: 64%;
+  background: var(--green);
+}
+
+.probabilityTrack span {
+  background: var(--cyan);
+}
+
+.previewStats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.previewStats > div {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 17px;
+  background: rgba(255, 255, 255, 0.04);
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.previewStats > div:hover {
+  transform: translateY(-3px);
+  border-color: rgba(200, 255, 95, 0.42);
+}
+
+.previewStats span,
+.metricCard span,
+.workflowCard span,
+.statRow span,
+.matchup span,
+.detailGrid span,
+.marketGrid span,
+.paywallBox span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.pastMatchup {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.pastMatchup > div span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.pastMatchup strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 1.35rem;
+}
+
+.pastCard {
+  padding: 18px;
+  transition: transform 190ms ease, box-shadow 190ms ease, border-color 190ms ease;
+}
+
+.resultBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 70px;
+  min-height: 30px;
+  border-radius: 8px;
+  padding: 0 10px;
+  font-size: 0.8rem;
+  font-weight: 950;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.hitBadge {
+  background: rgba(200, 255, 95, 0.14);
+  color: var(--green);
+}
+
+.missBadge {
+  background: rgba(255, 93, 108, 0.14);
+  color: var(--red);
+}
+
+.credibilityStrip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.credibilityStrip > div {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.credibilityStrip > div:hover {
+  transform: translateY(-5px) scale(1.015);
+  border-color: rgba(200, 255, 95, 0.42);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.24);
+}
+
+.credibilityStrip span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.credibilityStrip strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 1.65rem;
+}
+
+.showMoreRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 24px 0 6px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.showMoreRow button {
+  min-height: 42px;
+  border: 1px solid rgba(200, 255, 95, 0.34);
+  border-radius: 8px;
+  padding: 0 18px;
+  background: rgba(200, 255, 95, 0.1);
+  color: var(--green);
+  font: inherit;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+
+.showMoreRow button:hover {
+  transform: translateY(-2px);
+  border-color: rgba(200, 255, 95, 0.62);
+  background: rgba(200, 255, 95, 0.16);
+}
+
+.emptyState {
+  padding: 28px;
+  margin-bottom: 46px;
+}
+
+.emptyState h2 {
+  margin: 0;
+}
+
+.emptyState p {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.previewStats strong,
+.metricCard strong,
+.workflowCard strong,
+.paywallBox strong {
+  display: block;
+  margin-top: 8px;
+}
+
+.previewStats strong {
+  font-size: 1.06rem;
+}
+
+.section {
+  padding: 44px 0;
+}
+
+.sectionHeader {
+  margin-bottom: 22px;
+}
+
+.sectionHeader h2 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.inlineHeader {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.valueGrid,
+.metricGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.valueGrid > div,
+.metricCard {
+  padding: 20px;
+}
+
+.valueGrid strong {
+  font-size: 1.05rem;
+}
+
+.performanceSection {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.demoTag {
+  border: 1px solid rgba(255, 138, 91, 0.42);
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: rgba(255, 138, 91, 0.12);
+  color: #ffd2bf;
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
+.metricCard strong {
+  font-size: 1.75rem;
+}
+
+.workflowGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.workflowCard {
+  min-height: 124px;
+  padding: 18px;
+}
+
+.workflowCard span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: rgba(79, 214, 255, 0.14);
+  color: var(--cyan);
+  font-weight: 950;
+}
+
+.workflowCard strong {
+  line-height: 1.35;
+}
+
+.dashboardHeader {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 52px 0 30px;
+}
+
+.dashboardHeader h1 {
+  font-size: 3.15rem;
+}
+
+.dashboardHeader p {
+  max-width: 680px;
+  margin: 14px 0 0;
+}
+
+.apiStatus {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 245px;
+  padding: 14px;
+}
+
+.apiStatus strong,
+.apiStatus span:not(.statusDot) {
+  display: block;
+}
+
+.apiStatus span:not(.statusDot) {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.apiStatus .statusMeta {
+  color: var(--muted-strong);
+}
+
+.statusDot {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 12px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 5px rgba(200, 255, 95, 0.1);
+}
+
+.demoDot {
+  background: var(--coral);
+  box-shadow: 0 0 0 5px rgba(255, 138, 91, 0.1);
+}
+
+.notice {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 22px;
+  padding: 14px 16px;
+  background: rgba(255, 138, 91, 0.1);
+  color: #ffd2bf;
+  line-height: 1.55;
+}
+
+.notice code {
+  color: #ffffff;
+}
+
+.gamesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  padding-bottom: 46px;
+}
+
+.gameCard {
+  padding: 18px;
+  transition: transform 190ms ease, box-shadow 190ms ease, border-color 190ms ease;
+}
+
+.gameMeta {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.riskBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 74px;
+  min-height: 30px;
+  border-radius: 8px;
+  padding: 0 10px;
+  font-size: 0.8rem;
+  font-weight: 950;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.riskLow {
+  background: rgba(200, 255, 95, 0.14);
+  color: var(--green);
+}
+
+.riskMedium {
+  background: rgba(255, 209, 102, 0.14);
+  color: var(--gold);
+}
+
+.riskHigh {
+  background: rgba(255, 93, 108, 0.14);
+  color: var(--red);
+}
+
+.matchup {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+  align-items: center;
+  margin-top: 22px;
+}
+
+.matchup strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 2rem;
+}
+
+.matchup b {
+  color: var(--muted);
+}
+
+.statRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.statRow strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 1.18rem;
+}
+
+.probabilityBlock {
+  margin-top: 20px;
+}
+
+.probabilityHeader {
+  margin-bottom: 8px;
+}
+
+.probabilityHeader span {
+  color: var(--muted);
+}
+
+.marketComparison {
+  margin-top: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.marketComparison h4 {
+  margin: 0 0 12px;
+  font-size: 0.98rem;
+}
+
+.marketGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.marketGrid strong {
+  display: block;
+  margin-top: 5px;
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.marketComparison p {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.oddsUnavailable {
+  margin: 16px 0 0;
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.cardSummary {
+  min-height: 52px;
+  margin: 18px 0 0;
+  color: var(--muted-strong);
+}
+
+.fullWidth {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.expandedCard {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.detailGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.detailGrid strong {
+  display: block;
+  margin-top: 5px;
+}
+
+.predictionExplanation {
+  margin-top: 18px;
+}
+
+.predictionExplanation h4 {
+  margin: 0 0 10px;
+}
+
+.predictionExplanation ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted-strong);
+  line-height: 1.5;
+}
+
+.disclaimer {
+  margin: 16px 0 0;
+  border-left: 3px solid var(--coral);
+  padding-left: 12px;
+  color: #ffd2bf;
+  line-height: 1.5;
+}
+
+.skeletonCard {
+  min-height: 360px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: linear-gradient(90deg, #111315, #1e2227, #111315);
+  background-size: 220% 100%;
+  animation: shimmer 1.2s ease-in-out infinite;
+}
+
+.premiumPage {
+  min-height: calc(100vh - 170px);
+  display: grid;
+  place-items: center;
+  padding: 58px 0;
+}
+
+.authPage {
+  min-height: calc(100vh - 170px);
+  display: grid;
+  place-items: center;
+  padding: 58px 0;
+}
+
+.premiumPanel {
+  width: min(760px, 100%);
+  padding: 34px;
+  background:
+    linear-gradient(135deg, rgba(182, 156, 255, 0.13), transparent 42%),
+    var(--panel);
+}
+
+.premiumWaitlistPage {
+  place-items: stretch;
+}
+
+.premiumWaitlistPanel {
+  width: min(980px, 100%);
+  margin: 0 auto;
+  background:
+    linear-gradient(135deg, rgba(182, 156, 255, 0.14), transparent 38%),
+    linear-gradient(160deg, rgba(79, 214, 255, 0.08), transparent 54%),
+    var(--panel);
+  box-shadow:
+    0 28px 84px rgba(0, 0, 0, 0.36),
+    0 0 76px rgba(182, 156, 255, 0.08);
+}
+
+.waitlistIntro {
+  max-width: 720px;
+}
+
+.waitlistGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 24px;
+  align-items: stretch;
+  margin-top: 28px;
+}
+
+.waitlistForm {
+  margin-top: 0;
+}
+
+.waitlistSuccess {
+  border: 1px solid rgba(200, 255, 95, 0.38);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: rgba(200, 255, 95, 0.12);
+  color: #e4ffa2;
+  font-size: 0.9rem;
+  font-weight: 850;
+  line-height: 1.45;
+}
+
+.waitlistPreview {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.waitlistPreview span {
+  color: var(--violet);
+  font-size: 0.78rem;
+  font-weight: 950;
+  text-transform: uppercase;
+}
+
+.waitlistPreview strong {
+  font-size: 1.12rem;
+}
+
+.waitlistPreview p {
+  margin: 0;
+  border-left: 3px solid rgba(200, 255, 95, 0.62);
+  padding-left: 10px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.authPanel {
+  width: min(480px, 100%);
+  padding: 30px;
+  background:
+    linear-gradient(135deg, rgba(79, 214, 255, 0.12), transparent 42%),
+    var(--panel);
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.34),
+    0 0 70px rgba(200, 255, 95, 0.06);
+}
+
+.authPanel h1 {
+  margin: 0;
+  font-size: 2.45rem;
+  line-height: 1;
+}
+
+.authCopy {
+  margin: 14px 0 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.authForm {
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.authForm label {
+  color: var(--muted-strong);
+  font-size: 0.84rem;
+  font-weight: 900;
+}
+
+.authForm input {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0 14px;
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--text);
+  font: inherit;
+  outline: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.authForm input:focus {
+  border-color: rgba(79, 214, 255, 0.78);
+  box-shadow: 0 0 0 3px rgba(79, 214, 255, 0.12);
+}
+
+.authSubmit,
+.googleButton {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.googleButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 18px;
+}
+
+.authError {
+  border: 1px solid rgba(255, 93, 108, 0.36);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: rgba(255, 93, 108, 0.12);
+  color: #ffc4ca;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.authSwitch {
+  margin: 18px 0 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+.authSwitch a {
+  color: var(--green);
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.authSwitch a:hover {
+  color: #e4ffa2;
+}
+
+button:disabled,
+a[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.64;
+}
+
+.paywallBox {
+  margin-top: 24px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.paywallBox span {
+  color: var(--violet);
+  font-weight: 950;
+  text-transform: uppercase;
+}
+
+.paywallBox strong {
+  font-size: 1.12rem;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 34px 0 44px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--muted);
+}
+
+.footer strong {
+  color: var(--text);
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+@keyframes logoPop {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.75) rotate(-12deg);
+  }
+  70% {
+    transform: translateY(0) scale(1.12) rotate(4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0);
+  }
+}
+
+@keyframes heroLogoReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.92);
+    filter: blur(8px);
+  }
+  65% {
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes backgroundDrift {
+  0% {
+    transform: translateX(-24px);
+  }
+  100% {
+    transform: translateX(24px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .appShell {
+    width: min(100% - 24px, 720px);
+  }
+
+  .navbar,
+  .dashboardHeader,
+  .inlineHeader,
+  .notice,
+  .footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .navLinks {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .navAuth {
+    margin-left: auto;
+  }
+
+  .hero {
+    min-height: auto;
+    padding-top: 44px;
+  }
+
+  .heroInner {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .hero h1 {
+    font-size: 3.35rem;
+  }
+
+  .dashboardHeader h1,
+  .premiumPanel h1,
+  .authPanel h1 {
+    font-size: 2.55rem;
+  }
+
+  .tagline {
+    font-size: 1.25rem;
+  }
+
+  .valueGrid,
+  .metricGrid,
+  .workflowGrid,
+  .gamesGrid,
+  .waitlistGrid,
+  .credibilityStrip,
+  .previewStats {
+    grid-template-columns: 1fr;
+  }
+
+  .apiStatus {
+    width: 100%;
+  }
+}
+
+@media (max-width: 540px) {
+  .brandMark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .navLink {
+    padding: 9px 10px;
+  }
+
+  .navCta {
+    padding: 0 14px;
+  }
+
+  .hero h1 {
+    font-size: 2.8rem;
+  }
+
+  .productPreview,
+  .premiumPanel,
+  .authPanel {
+    padding: 18px;
+  }
+
+  .navAuth {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-left: 0;
+  }
+
+  .accountTrigger {
+    padding-right: 5px;
+  }
+
+  .accountLabel {
+    display: none;
+  }
+
+  .accountDropdown {
+    right: auto;
+    left: 0;
+  }
+
+  .heroActions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .previewMatch,
+  .gameMeta,
+  .pastMatchup,
+  .probabilityHeader,
+  .showMoreRow {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .previewMatch span,
+  .previewMatch strong {
+    font-size: 1.65rem;
+  }
+
+  .matchup,
+  .statRow,
+  .detailGrid,
+  .marketGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .matchup b {
+    display: none;
+  }
+}

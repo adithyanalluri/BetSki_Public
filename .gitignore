@@ -1,0 +1,91 @@
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+venv/
+.venv/
+env/
+ENV/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*credentials*
+*secrets*
+
+# Local/runtime logs
+*.log
+logs/
+tmp/
+temp/
+
+# Data and generated ML artifacts
+artifacts/*
+!artifacts/.gitkeep
+!artifacts/experiments/
+artifacts/experiments/*
+!artifacts/experiments/.gitkeep
+!artifacts/promotion_backups/
+artifacts/promotion_backups/*
+!artifacts/promotion_backups/.gitkeep
+
+data/*
+!data/.gitkeep
+!data/raw/
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/sample_input.json
+!data/processed/
+data/processed/*
+!data/processed/.gitkeep
+!data/predictions/
+data/predictions/*
+!data/predictions/.gitkeep
+!data/odds/
+data/odds/*
+!data/odds/.gitkeep
+!data/odds/odds_snapshots/
+data/odds/odds_snapshots/*
+!data/odds/odds_snapshots/.gitkeep
+!data/evaluation/
+data/evaluation/*
+!data/evaluation/.gitkeep
+
+# Node / React
+node_modules/
+frontend/node_modules/
+frontend/build/
+frontend/build */
+frontend/dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Frontend environment files
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS and editor files
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+.vscode/
+.idea/
