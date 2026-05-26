@@ -1,6 +1,8 @@
 # BetSki
 
-BetSki is an end-to-end NBA prediction platform that turns game data into win probabilities, risk scores, and plain-English prediction explanations. It combines a machine learning pipeline, FastAPI backend, React dashboard, and cloud-ready storage architecture into a public-safe portfolio project.
+BetSki is an end-to-end NBA prediction platform that transforms game data into win probabilities, betting-risk scores, and plain-English prediction explanations. It combines a machine learning pipeline, FastAPI backend, React dashboard, and cloud deployment architecture into a deployed full-stack analytics product.
+
+> Live Demo: https://bet-ski.com
 
 > Public portfolio version: secrets, production data, trained artifacts, and private infrastructure values have been removed.
 
@@ -16,11 +18,11 @@ BetSki is an end-to-end NBA prediction platform that turns game data into win pr
 
 ## Tech Stack
 
-- **Frontend:** React, React Router, Firebase-ready auth screens, CSS
+- **Frontend:** React, React Router, responsive dashboard UI, CSS
 - **Backend:** FastAPI, Pydantic, Uvicorn
 - **ML/Data:** Python, pandas, scikit-learn, joblib, nba_api
 - **Evaluation:** backtesting scripts, model metrics, probability calibration checks
-- **Cloud-ready:** AWS-style backend deployment, S3-compatible artifact storage, GitHub Actions workflow
+- **Cloud:** AWS EC2 deployment, S3-compatible artifact storage
 
 ## Demo
 
